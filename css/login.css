@@ -1,0 +1,298 @@
+/* login.css */
+:root {
+    /* Colores Base y Acento */
+    --color-accent: #00C2FF;
+    --color-accent-hover: #33DFFF;
+    --color-accent-text-light: #F8FAFC;
+
+    /* Colores Oscuros (para Sidebar, Login, elementos oscuros) */
+    --color-dark-bg-primary: #121A20;
+    --color-dark-bg-secondary: #1E272E;
+    --color-dark-card: #212B36;
+    --color-dark-input-bg: #34404A;
+    --color-dark-text-light: #E0E0E0;
+    --color-dark-text-medium: #A0A0A0;
+    --color-dark-text-heavy: #FFFFFF;
+    --color-dark-border: #3A4750;
+    --color-dark-shadow: rgba(0, 0, 0, 0.4);
+
+    /* Colores Claros (No usados en Login) */
+    --color-light-bg-primary: #F8FAFC;
+    --color-light-card: #FFFFFF;
+    --color-light-input-bg: #FFFFFF;
+    --color-light-text-dark: #212B36;
+    --color-light-text-medium: #637381;
+    --color-light-text-light: #919EAB;
+    --color-light-border: #DFE3E8;
+    --color-light-shadow: rgba(145, 158, 171, 0.2);
+
+    /* Colores de Estado (Errores, Éxito, Advertencia) */
+    --color-error: #FF5630;
+    --color-error-bg-dark: #450000;
+    --color-error-bg-light: #FFEBE6;
+
+    --color-success: #22C55E;
+    --color-success-bg-dark: #003F1E;
+    --color-success-bg-light: #D1FFD9;
+
+    --color-warning: #FFAB00;
+    --color-warning-bg-dark: #3F2C00;
+    --color-warning-bg-light: #FFF5CC;
+
+    /* Radios de Borde */
+    --border-radius-base: 8px;
+    --border-radius-card: 16px;
+}
+
+/* Estilos para el Cuerpo del Login */
+body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    line-height: 1.6;
+    color: var(--color-dark-text-light);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Contenedor Principal del Login */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--color-dark-bg-primary);
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    background-image: linear-gradient(45deg, rgba(255,255,255,0.02) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.02) 75%, rgba(255,255,255,0.02) 100%),
+                      linear-gradient(45deg, rgba(255,255,255,0.02) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.02) 75%, rgba(255,255,255,0.02) 100%);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+}
+
+/* Contenedor Central del Formulario de Login */
+.login-container {
+    background-color: var(--color-dark-card);
+    width: 100%;
+    max-width: 920px;
+    border-radius: var(--border-radius-card);
+    box-shadow: 0 15px 50px var(--color-dark-shadow);
+    display: flex;
+    overflow: hidden;
+    border: 1px solid var(--color-dark-border);
+}
+
+/* Sección de Introducción del Login */
+.login-intro {
+    background: linear-gradient(180deg, var(--color-dark-bg-primary) 0%, var(--color-dark-bg-secondary) 100%);
+    color: var(--color-dark-text-light);
+    padding: 40px;
+    flex: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background-image: radial-gradient(circle at center, rgba(255,255,255,0.05) 1px, transparent 1px),
+                      radial-gradient(circle at center, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+}
+
+.login-intro h1 {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 2.8em;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+}
+
+.login-intro p {
+    font-size: 1.2em;
+    opacity: 0.9;
+    line-height: 1.6;
+    max-width: 85%;
+    margin: 0 auto;
+    color: var(--color-dark-text-light);
+}
+
+.login-intro .club-logo {
+    max-width: 260px;
+    margin: 0 auto 35px;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5));
+}
+
+/* Área del Formulario de Login */
+.login-form-area {
+    flex: 1;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: var(--color-dark-card);
+}
+
+.login-form-area h2 {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 2.4em;
+    margin-bottom: 35px;
+    color: var(--color-dark-text-heavy);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.login-form .form-group {
+    margin-bottom: 25px;
+}
+
+.login-form label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--color-dark-text-light);
+    font-size: 0.95em;
+    display: flex;
+    align-items: center;
+}
+
+.login-form label i {
+    margin-right: 12px;
+    color: var(--color-accent);
+    font-size: 1.2em;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--color-dark-border);
+    border-radius: var(--border-radius-base);
+    font-size: 1.05em;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    color: var(--color-dark-text-light);
+    background-color: var(--color-dark-input-bg);
+}
+
+.login-form input::placeholder {
+    color: var(--color-dark-text-medium);
+    opacity: 1;
+}
+
+.login-form input:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px rgba(0, 194, 255, 0.2);
+    background-color: #4A4A4A;
+    outline: none;
+}
+
+/* Botón de Mostrar/Ocultar Contraseña */
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--color-dark-text-medium);
+    transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: var(--color-accent);
+}
+
+/* Botón de Inicio de Sesión */
+.btn-primary.btn-block {
+    background-color: var(--color-accent);
+    color: var(--color-accent-text-light);
+    padding: 18px 25px;
+    border: none;
+    border-radius: var(--border-radius-base);
+    font-size: 1.2em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    width: 100%;
+    margin-top: 30px;
+    box-shadow: 0 5px 20px rgba(0, 194, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary.btn-block:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 194, 255, 0.6);
+}
+
+.btn-primary.btn-block:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(0, 194, 255, 0.2);
+}
+
+/* Mensajes de Error en Login */
+.error-message {
+    color: var(--color-error);
+    background-color: var(--color-error-bg-dark);
+    border: 1px solid var(--color-error);
+    padding: 15px;
+    border-radius: var(--border-radius-base);
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 0.98em;
+    font-weight: 600;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+/* Media Queries para Responsive Design del Login */
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column;
+    }
+
+    .login-intro,
+    .login-form-area {
+        padding: 30px;
+    }
+
+    .login-intro h1 {
+        font-size: 2.2em;
+    }
+
+    .login-intro .club-logo {
+        max-width: 120px;
+    }
+
+    .login-form-area h2 {
+        font-size: 2em;
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-intro,
+    .login-form-area {
+        padding: 25px;
+    }
+    .login-intro h1 {
+        font-size: 1.8em;
+    }
+    .login-intro p {
+        font-size: 1em;
+    }
+    .login-form-area h2 {
+        font-size: 1.6em;
+    }
+    .btn-primary.btn-block {
+        padding: 14px 20px;
+        font-size: 1.1em;
+    }
+}

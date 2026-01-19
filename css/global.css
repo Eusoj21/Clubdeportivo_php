@@ -1,0 +1,374 @@
+/* global.css */
+:root {
+    /* Colores Base y Acento */
+    --color-accent: #00C2FF; /* Azul Eléctrico */
+    --color-accent-hover: #33DFFF;
+    --color-accent-text-light: #F8FAFC; /* Texto sobre el botón de acento (para que contraste) */
+
+    /* Colores Oscuros (para Sidebar, Login, elementos oscuros) */
+    --color-dark-bg-primary: #121A20; /* Fondo principal muy oscuro para Login */
+    --color-dark-bg-secondary: #1E272E; /* Para gradientes o fondos secundarios oscuros */
+    --color-dark-card: #212B36; /* Fondo de tarjetas/paneles oscuros y sidebar */
+    --color-dark-input-bg: #34404A; /* Fondo de inputs oscuros */
+    --color-dark-text-light: #E0E0E0; /* Texto claro sobre fondos oscuros (sidebar menu items) */
+    --color-dark-text-medium: #A0A0A0; /* Gris medio sobre fondos oscuros (placeholder en dark inputs) */
+    --color-dark-text-heavy: #FFFFFF; /* Blanco puro para títulos y texto importante en oscuro */
+    --color-dark-border: #3A4750; /* Bordes en modo oscuro */
+    --color-dark-shadow: rgba(0, 0, 0, 0.4);
+
+    /* Colores Claros (para Contenido principal del Dashboard) */
+    --color-light-bg-primary: #F8FAFC; /* Blanco muy suave para el fondo del dashboard */
+    --color-light-card: #FFFFFF; /* Blanco puro para las tarjetas y elementos principales */
+    --color-light-input-bg: #FFFFFF; /* Fondo de inputs claros */
+    --color-light-text-dark: #212B36; /* Gris oscuro para el texto principal sobre fondos claros */
+    --color-light-text-medium: #637381; /* Gris medio para texto secundario (e.g., placeholder) */
+    --color-light-text-light: #919EAB; /* Gris claro para placeholders en inputs claros */
+    --color-light-border: #DFE3E8; /* Bordes suaves sobre fondos claros */
+    --color-light-shadow: rgba(145, 158, 171, 0.2); /* Sombra suave para elementos claros */
+
+    /* Colores de Estado (Errores, Éxito, Advertencia) */
+    --color-error: #FF5630; /* Rojo vibrante */
+    --color-error-hover: #E64A2C; /* Rojo ligeramente más oscuro para hover del botón de error (para contraste) */
+    --color-error-bg-dark: #450000;
+    --color-error-bg-light: #FFEBE6;
+
+    --color-success: #22C55E; /* Verde vibrante */
+    --color-success-bg-dark: #003F1E;
+    --color-success-bg-light: #D1FFD9;
+
+    --color-warning: #FFAB00; /* Naranja vibrante */
+    --color-warning-bg-dark: #3F2C00;
+    --color-warning-bg-light: #FFF5CC;
+
+    /* Radios de Borde */
+    --border-radius-base: 8px;
+    --border-radius-card: 12px;
+}
+
+/* Estilos Globales para el Cuerpo y Tipografía */
+* {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Open Sans', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 16px;
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: var(--color-accent-hover);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 700;
+    margin-top: 0;
+}
+
+p {
+    margin-bottom: 1em;
+}
+
+ul {
+    padding-left: 1.5rem;
+}
+
+input, select, textarea, button {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1em;
+}
+
+/* Estilos de Botones */
+.btn {
+    padding: 14px 22px;
+    border: none;
+    border-radius: var(--border-radius-base);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    user-select: none;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-text-light);
+}
+.btn-primary:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 194, 255, 0.4);
+}
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(0, 194, 255, 0.2);
+}
+
+.btn-success {
+    background-color: var(--color-success);
+    color: var(--color-accent-text-light);
+}
+.btn-success:hover {
+    background-color: #36D472;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+.btn-warning {
+    background-color: var(--color-warning);
+    color: var(--color-accent-text-light);
+}
+.btn-warning:hover {
+    background-color: #FFC043;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 171, 0, 0.3);
+}
+
+.btn-danger {
+    background-color: var(--color-error);
+    color: var(--color-accent-text-light);
+}
+.btn-danger:hover {
+    background-color: var(--color-error-hover); /* Usar el nuevo hover rojo */
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 86, 48, 0.3);
+}
+
+.btn-outline-primary {
+    background-color: transparent;
+    border: 2px solid var(--color-accent);
+    color: var(--color-accent);
+}
+.btn-outline-primary:hover {
+    background-color: var(--color-accent);
+    color: var(--color-accent-text-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 194, 255, 0.2);
+}
+
+.btn i {
+    margin-right: 8px;
+    font-size: 1.1em;
+}
+
+/* Estilos de Formularios Base */
+.form-container {
+    padding: 35px;
+    border-radius: var(--border-radius-card);
+    margin-top: 30px;
+    border-top: 5px solid var(--color-accent);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="date"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group input[type="datetime-local"],
+.form-group input[type="password"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid;
+    border-radius: var(--border-radius-base);
+    font-size: 1.05em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    opacity: 1;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px rgba(0, 194, 255, 0.2);
+    outline: none;
+}
+
+.form-actions {
+    text-align: right;
+    margin-top: 35px;
+}
+
+input:focus, button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 194, 255, 0.2);
+}
+
+/* Estilos de Mensajes de Error y Alertas */
+.error-message {
+    border-radius: var(--border-radius-base);
+    padding: 15px;
+    font-size: 0.95em;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+.alert {
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--border-radius-base);
+    font-size: 0.95em;
+    font-weight: 500;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.alert-success {
+    background-color: var(--color-success-bg-light);
+    border-color: var(--color-success);
+    color: var(--color-success);
+}
+
+.alert-danger {
+    background-color: var(--color-error-bg-light);
+    border-color: var(--color-error);
+    color: var(--color-error);
+}
+
+.alert-info {
+    background-color: #E6F7FF; /* Un azul claro */
+    border-color: #33B0FF;
+    color: #33B0FF;
+}
+
+.alert-warning {
+    background-color: var(--color-warning-bg-light);
+    border-color: var(--color-warning);
+    color: var(--color-warning);
+}
+
+/* Clases de Utilidad */
+.d-flex { display: flex; }
+.justify-content-between { justify-content: space-between; }
+.align-items-center { align-items: center; }
+.mb-4 { margin-bottom: 1.5rem !important; }
+.mb-3 { margin-bottom: 1rem !important; }
+.w-100 { width: 100% !important; }
+.text-center { text-align: center !important; }
+.flex-fill { flex: 1 1 auto; }
+.gap-3 { gap: 1rem !important; }
+.table-responsive { overflow-x: auto; }
+
+/* Estilos de Tarjetas (Cards) */
+.card {
+    border-radius: var(--border-radius-card);
+    border: 1px solid;
+}
+.card-body {
+    padding: 1.5rem;
+}
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+/* En tu archivo CSS principal (ej. assets/css/dashboard.css) */
+
+.player-card {
+    border-left: 5px solid var(--primary-color); /* O cualquier color de tu tema */
+    transition: transform 0.2s ease-in-out;
+}
+.player-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.player-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color); /* O un color de icono */
+    min-width: 50px; /* Para mantener consistencia */
+    text-align: center;
+}
+.empty-state {
+    color: #6c757d;
+    font-style: italic;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    border: 1px dashed #dee2e6;
+}
+
+/* Para el accordion en ver_estadisticas_jugador.php */
+.accordion-button.collapsed {
+    background-color: #f8f9fa; /* Lighter background for collapsed state */
+}
+.accordion-button {
+    font-weight: bold;
+    color: #343a40;
+}
+
+/* En tu archivo global.css o dashboard.css */
+
+/* Estilos para el logo dentro del sidebar */
+.sidebar-logo {
+    max-width: 170px; /* Ajusta este valor al tamaño deseado del logo. Por ejemplo, 100px, 120px, etc. */
+    height: auto;    /* Esto asegura que la imagen no se distorsione */
+    display: block;  /* Hace que la imagen sea un bloque, útil para centrarla */
+    margin: 0 auto 10px auto; /* Centra horizontalmente y añade un poco de margen inferior */
+}
+
+/* Estilos para el nombre del club */
+.sidebar-club-name {
+    font-size: 1.2rem; /* Tamaño de fuente del nombre del club. Puedes probar con 1.3rem, 1.4rem */
+    font-weight: bold; /* Negrita para el nombre */
+    margin: 0; /* Elimina márgenes predeterminados del h2 */
+    color: inherit; /* Hereda el color del texto del sidebar, así no tienes que especificar un color fijo */
+}
+
+/* Ajuste ligero para el contenedor del header si es necesario */
+.sidebar-header {
+    padding: 1px 15px; /* Proporciona espacio alrededor del logo y texto */
+    text-align: center; /* Asegura que el contenido (logo y texto) se centre */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Una línea sutil si la necesitas */
+    margin-bottom: 15px; /* Espacio debajo del encabezado para separarlo de los ítems del menú */
+}
+
+/* Asegurarse que el enlace del logo no tenga subrayado y los elementos se apilen */
+.sidebar-header a {
+    text-decoration: none; /* Quita el subrayado del enlace del logo */
+    display: flex; /* Habilita flexbox para alinear contenido */
+    flex-direction: column; /* Apila el logo y el texto verticalmente */
+    align-items: center; /* Centra los elementos horizontalmente */
+    justify-content: center; /* Centra los elementos verticalmente */
+    color: inherit; /* Hereda el color del texto para el enlace */
+}
